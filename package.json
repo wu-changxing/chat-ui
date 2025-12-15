@@ -1,0 +1,38 @@
+{
+  "name": "@connectonion/chat-ui",
+  "version": "0.1.1",
+  "description": "Copy-paste chat UI components for React. Inspired by shadcn/ui - own your code.",
+  "bin": {
+    "chat-ui": "cli/index.js"
+  },
+  "files": [
+    "cli",
+    "registry"
+  ],
+  "keywords": [
+    "chat",
+    "ui",
+    "react",
+    "tailwind",
+    "components",
+    "shadcn",
+    "chatgpt",
+    "ai",
+    "llm",
+    "conversation",
+    "messaging"
+  ],
+  "author": "OpenOnion <hello@openonion.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openonion/chat-ui.git"
+  },
+  "homepage": "https://github.com/openonion/chat-ui#readme",
+  "bugs": {
+    "url": "https://github.com/openonion/chat-ui/issues"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
