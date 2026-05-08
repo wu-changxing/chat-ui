@@ -92,19 +92,7 @@ function copyComponent(componentName, targetPath, force = false) {
     const destPath = path.join(targetDir, file)
 
     if (fs.existsSync(sourcePath)) {
-      let content = fs.readFileSync(sourcePath, 'utf-8')
-
-      // Update import paths - use local utils if copying utils.ts
-      if (file === 'utils.ts') {
-        // utils.ts stays as is
-      } else {
-        // Other files should import from local utils
-        content = content.replace(
-          /import { cn } from '@\/lib\/utils'/g,
-          "import { cn } from './utils'"
-        )
-      }
-
+      const content = fs.readFileSync(sourcePath, 'utf-8')
       fs.writeFileSync(destPath, content)
       log(`  ${COLORS.green}✓${COLORS.reset} ${file}`)
       copied++

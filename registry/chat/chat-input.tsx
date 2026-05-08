@@ -1,13 +1,14 @@
 'use client'
 
 import { useState, useRef, useCallback, KeyboardEvent } from 'react'
-import { cn } from '@/lib/utils'
+import { HiOutlineArrowUp } from 'react-icons/hi'
+import { cn } from './utils'
 import type { ChatInputProps } from './types'
 
 export function ChatInput({
   onSend,
   isLoading = false,
-  placeholder = 'Send a message...',
+  placeholder = 'Message...',
   hint,
   className,
 }: ChatInputProps) {
@@ -41,10 +42,26 @@ export function ChatInput({
     }
   }
 
+  const canSubmit = value.trim().length > 0 && !isLoading
+
   return (
-    <div className={cn('p-4 pb-6 bg-white', className)}>
+    <div className={cn('px-4 py-3 sm:px-6 sm:py-4', className)}>
       <div className="mx-auto max-w-3xl">
-        <div className="flex items-end gap-3 rounded-2xl border border-neutral-200 bg-neutral-50 px-4 py-3 transition-all focus-within:border-neutral-900 focus-within:ring-2 focus-within:ring-neutral-900/10">
+        {/* Input container - ChatGPT style pill shape */}
+        <div
+          className={cn(
+            'relative flex items-end gap-2',
+            'rounded-[26px] border bg-white',
+            'px-4 py-2.5 sm:px-5 sm:py-3',
+            'shadow-chat-input',
+            'transition-all duration-200 ease-chat',
+            // Focus state
+            'focus-within:shadow-chat-input-focus focus-within:border-gray-300',
+            // Default border
+            'border-gray-200'
+          )}
+        >
+          {/* Textarea */}
           <textarea
             ref={textareaRef}
             value={value}
@@ -54,51 +71,59 @@ export function ChatInput({
             placeholder={placeholder}
             disabled={isLoading}
             rows={1}
-            className="max-h-[200px] min-h-[24px] flex-1 resize-none bg-transparent text-[15px] text-neutral-900 placeholder-neutral-500 focus:outline-none disabled:opacity-50"
+            className={cn(
+              'max-h-[200px] min-h-[24px] flex-1 resize-none',
+              'bg-transparent text-[15px] leading-normal text-gray-900',
+              'placeholder:text-gray-400',
+              'focus:outline-none',
+              'disabled:opacity-50 disabled:cursor-not-allowed',
+              // Remove default scrollbar on textarea
+              'scrollbar-none'
+            )}
           />
+
+          {/* Send button */}
           <button
             onClick={handleSubmit}
-            disabled={!value.trim() || isLoading}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-900 text-white transition-all hover:bg-neutral-700 hover:scale-105 active:scale-95 disabled:bg-neutral-300 disabled:text-neutral-500 disabled:hover:scale-100"
+            disabled={!canSubmit}
+            aria-label="Send message"
+            className={cn(
+              'flex shrink-0 items-center justify-center',
+              'h-8 w-8 rounded-full',
+              'transition-all duration-200 ease-chat',
+              // Enabled state (black button like ChatGPT)
+              canSubmit && 'bg-gray-900 text-white hover:bg-gray-700 active:scale-95',
+              // Disabled state (subtle gray)
+              !canSubmit && 'bg-gray-100 text-gray-400 cursor-not-allowed'
+            )}
           >
-            {isLoading ? <LoadingSpinner /> : <ArrowUpIcon />}
+            {isLoading ? (
+              <LoadingSpinner />
+            ) : (
+              <HiOutlineArrowUp size={16} />
+            )}
           </button>
         </div>
+
+        {/* Optional hint text */}
         {hint && (
-          <p className="mt-3 text-center text-xs text-neutral-500">{hint}</p>
+          <p className="mt-2 text-center text-xs text-gray-400">{hint}</p>
         )}
       </div>
     </div>
   )
 }
 
-function ArrowUpIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M12 19V5M5 12l7-7 7 7" />
-    </svg>
-  )
-}
-
 function LoadingSpinner() {
   return (
-    <svg className="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none">
+    <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
       <circle
         className="opacity-25"
         cx="12"
         cy="12"
         r="10"
         stroke="currentColor"
-        strokeWidth="4"
+        strokeWidth="3"
       />
       <path
         className="opacity-75"

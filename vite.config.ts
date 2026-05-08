@@ -1,18 +1,15 @@
 import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
 
 export default defineConfig({
-  build: {
-    lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
-      name: 'ChatUI',
-      fileName: 'chat-ui'
+  plugins: [react()],
+  resolve: {
+    alias: {
+      '@': resolve(__dirname, './src'),
     },
-    rollupOptions: {
-      external: [],
-      output: {
-        globals: {}
-      }
-    }
-  }
+  },
+  server: {
+    port: 5174,
+  },
 })
